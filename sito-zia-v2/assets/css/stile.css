@@ -1,0 +1,2122 @@
+/* ==========================================================================
+   Sito v2 — Dott.ssa Maria Grazia De Zan
+   Regole complete in DESIGN.md. Tutti i valori passano dai token qui sotto.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../font/fraunces.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../font/fraunces-corsivo.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../font/source-sans-3.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../font/source-sans-3-corsivo.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Colori (identici al sito attuale, più due tinte di servizio) */
+  --carta: #fbf8f3;
+  --carta-2: #f3ece1;
+  --sabbia: #eadfcf;
+  --inchiostro: #2c4a6e;
+  --inchiostro-tenue: #4a5f7e;
+  --terracotta: #b8704f;
+  --terracotta-scuro: #9a5638;
+  --terracotta-profondo: #7e4429;
+  --terracotta-chiara: #e9b99f;
+  --salvia: #7f927a;
+  --bordo-campo: #d9cdbb;
+  --nota-su-inchiostro: #d5dde8;
+
+  /* Caratteri */
+  --f-titoli: 'Fraunces', Georgia, serif;
+  --f-testo: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Cinque misure */
+  --t-display: clamp(2.25rem, 1.5rem + 3.4vw, 4.25rem);
+  --t-sezione: clamp(1.875rem, 1.35rem + 2vw, 3rem);
+  --t-voce: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+  --t-testo: 1.125rem;
+  --t-piccolo: 0.9375rem;
+
+  /* Spazi */
+  --margine: clamp(1.25rem, 4vw, 2.5rem);
+  --larghezza: 76rem;
+  --misura: 36em;
+  --sezione: clamp(5rem, 2.5rem + 8vw, 10rem);
+  --raggio: 1rem;
+  --arco: 50% 50% var(--raggio) var(--raggio) / 34% 34% var(--raggio) var(--raggio);
+
+  /* Movimento */
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --durata: 700ms;
+
+  /* Altezza della barra contatti su telefono */
+  --barra: 4.5rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 2rem;
+  /* La barra contatti fissa non deve coprire l'elemento con il focus */
+  scroll-padding-bottom: calc(var(--barra) + 1rem);
+  -webkit-tap-highlight-color: rgb(44 74 110 / 0.12);
+}
+
+a,
+button,
+summary,
+label,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+@media (min-width: 80rem) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--carta);
+  color: var(--inchiostro);
+  font-family: var(--f-testo);
+  font-size: var(--t-testo);
+  line-height: 1.6;
+  font-kerning: normal;
+  overflow-x: clip;
+  padding-bottom: calc(var(--barra) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 80rem) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--f-titoli);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t-display);
+  font-weight: 320;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--t-sezione);
+  font-weight: 360;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: var(--t-voce);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--terracotta-scuro);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease, text-decoration-thickness 0.2s ease;
+}
+
+a:hover {
+  color: var(--terracotta-profondo);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--terracotta-scuro);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--sabbia);
+  color: var(--inchiostro);
+}
+
+address {
+  font-style: normal;
+}
+
+:where(ul[class], ol[class]) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==========================================================================
+   Utility
+   ========================================================================== */
+.contenitore {
+  width: 100%;
+  max-width: var(--larghezza);
+  margin-inline: auto;
+  padding-inline: var(--margine);
+}
+
+.sezione {
+  padding-block: var(--sezione);
+}
+
+.misura {
+  max-width: var(--misura);
+}
+
+.lead {
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  font-weight: 340;
+  line-height: 1.4;
+  max-width: 30em;
+}
+
+.tenue {
+  color: var(--inchiostro-tenue);
+}
+
+.piccolo {
+  font-size: var(--t-piccolo);
+  line-height: 1.5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.salta {
+  position: absolute;
+  left: var(--margine);
+  top: -5rem;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: var(--inchiostro);
+  color: var(--carta);
+  font-weight: 600;
+}
+
+.salta:focus {
+  top: 1rem;
+  color: var(--carta);
+}
+
+/* Dati mancanti: ben visibili */
+.segnaposto {
+  background: #fff0a8;
+  color: #4a3b00;
+  padding: 0.05em 0.35em;
+  border-radius: 0.25em;
+  font-family: var(--f-testo);
+  font-size: 1em;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* Il tratto a matita: l'unico ornamento del sito, una volta per pagina */
+.tratto {
+  display: block;
+  width: min(15rem, 62%);
+  height: 1.3rem;
+  margin: 1.1rem 0 1.5rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--terracotta);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tratto path {
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.tratto .tratto__ripasso {
+  stroke-width: 1.4;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .tratto {
+    clip-path: inset(-50% 100% -50% 0);
+    animation: disegna 1.3s var(--curva) 0.45s forwards;
+  }
+}
+
+@keyframes disegna {
+  to {
+    clip-path: inset(-50% 0 -50% 0);
+  }
+}
+
+/* ==========================================================================
+   Pulsanti
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.6rem;
+  border: 1.5px solid var(--terracotta-scuro);
+  border-radius: 999px;
+  background: var(--terracotta-scuro);
+  color: #fff;
+  font-family: var(--f-testo);
+  font-size: var(--t-testo);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--curva);
+}
+
+.btn:hover {
+  background: var(--terracotta-profondo);
+  border-color: var(--terracotta-profondo);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--contorno {
+  background: transparent;
+  border-color: var(--inchiostro);
+  color: var(--inchiostro);
+}
+
+.btn--contorno:hover {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: var(--carta);
+}
+
+.btn svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* Link-freccia: un collegamento in fondo a una sezione */
+.vai {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vai::after {
+  content: '→';
+  transition: transform 0.25s var(--curva);
+}
+
+.vai:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.vai:hover::after {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   Intestazione
+   ========================================================================== */
+.testata {
+  position: relative;
+  z-index: 40;
+}
+
+.testata__riga {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  min-height: 5rem;
+  padding-block: 0.9rem;
+}
+
+.marchio {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 2.75rem;
+  color: var(--inchiostro);
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.marchio:hover {
+  color: var(--inchiostro);
+}
+
+.marchio__nome {
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  white-space: nowrap;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.marchio__ruolo {
+  margin-top: 0.2rem;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 1.05rem;
+  border: 1.5px solid var(--inchiostro);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--inchiostro);
+  font: 600 var(--t-piccolo) var(--f-testo);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: var(--carta-2);
+}
+
+html:not(.js) .menu-btn {
+  display: none;
+}
+
+.menu-btn__linee,
+.menu-btn__linee::before {
+  display: block;
+  position: relative;
+  width: 1.1rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.25s var(--curva);
+}
+
+.menu-btn__linee {
+  transform: translateY(-3px);
+}
+
+.menu-btn__linee::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+}
+
+.menu-btn[aria-expanded='true'] .menu-btn__linee {
+  transform: translateY(0) rotate(45deg);
+}
+
+.menu-btn[aria-expanded='true'] .menu-btn__linee::before {
+  top: 0;
+  transform: rotate(-90deg);
+}
+
+/* Telefono: il menu si apre come pannello sotto la testata */
+.menu {
+  display: none;
+}
+
+html:not(.js) .menu,
+.menu[data-aperto] {
+  display: block;
+  position: absolute;
+  inset: 100% 0 auto 0;
+  padding: 0.5rem var(--margine) 1.75rem;
+  background: var(--carta);
+  box-shadow: 0 18px 32px rgb(44 74 110 / 0.1); /* taste-skill-ignore: pannello o barra che galleggia */
+}
+
+html:not(.js) .menu {
+  position: static;
+  box-shadow: none; /* taste-skill-ignore: annulla l’ombra del pannello */
+}
+
+.menu__voci a {
+  display: flex;
+  align-items: center;
+  min-height: 3.25rem;
+  color: var(--inchiostro);
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  text-decoration: none;
+}
+
+.menu__voci a:hover,
+.menu__voci a[aria-current='page'] {
+  color: var(--terracotta-scuro);
+}
+
+.menu__telefono,
+.menu__cta {
+  margin-top: 1rem;
+}
+
+.menu__telefono {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .menu-btn {
+    display: none;
+  }
+
+  .menu,
+  html:not(.js) .menu,
+  .menu[data-aperto] {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2vw, 2rem);
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none; /* taste-skill-ignore: annulla l’ombra del pannello */
+  }
+
+  .menu__voci {
+    display: flex;
+    gap: clamp(1rem, 1.6vw, 1.5rem);
+  }
+
+  .menu__voci a {
+    position: relative;
+    min-height: 2.75rem;
+    font-family: var(--f-testo);
+    font-size: var(--t-testo);
+    white-space: nowrap;
+  }
+
+  /* Voce attiva: sottolineatura terracotta corta */
+  .menu__voci a[aria-current='page'] {
+    color: var(--inchiostro);
+  }
+
+  .menu__voci a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.45rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--terracotta);
+  }
+
+  .menu__cta {
+    margin: 0;
+    min-height: 2.75rem;
+    padding-inline: 1.2rem;
+    font-size: var(--t-piccolo);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 100rem) {
+  .menu__telefono {
+    display: inline-flex;
+    margin: 0;
+    color: var(--inchiostro);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .menu__telefono:hover {
+    color: var(--terracotta-scuro);
+  }
+}
+
+/* ==========================================================================
+   Barra contatti fissa (telefono e tablet)
+   ========================================================================== */
+.barra {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 0.25rem;
+  min-height: var(--barra);
+  padding: 0.45rem max(0.75rem, env(safe-area-inset-left), calc((100vw - 34rem) / 2)) calc(0.45rem + env(safe-area-inset-bottom));
+  background: var(--carta-2);
+  box-shadow: 0 -6px 24px rgb(44 74 110 / 0.08); /* taste-skill-ignore: pannello o barra che galleggia */
+}
+
+.barra__voce {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.25rem;
+  border-radius: 0.75rem;
+  color: var(--inchiostro);
+  font-size: var(--t-piccolo);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.barra__voce:hover,
+.barra__voce:active {
+  background: var(--sabbia);
+  color: var(--inchiostro);
+}
+
+.barra__voce svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.barra .btn {
+  min-height: 3.25rem;
+  padding: 0.5rem 0.75rem;
+  font-size: var(--t-piccolo);
+}
+
+@media (min-width: 80rem) {
+  .barra {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Apertura delle pagine interne
+   ========================================================================== */
+.apertura {
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.apertura__griglia {
+  display: grid;
+  gap: 2rem;
+  align-items: end;
+}
+
+.apertura__lead {
+  max-width: 32em;
+}
+
+.apertura--con-foto .apertura__griglia {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 7.5rem);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.apertura--con-foto .apertura__testo {
+  display: contents;
+}
+
+.apertura--con-foto h1,
+.apertura--con-foto .tratto {
+  grid-column: 1;
+}
+
+.apertura--con-foto .apertura__lead {
+  grid-column: 1 / -1;
+}
+
+.apertura--con-foto .arco {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+@media (min-width: 64rem) {
+  .apertura--con-foto .apertura__griglia {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .apertura--con-foto .apertura__testo {
+    display: block;
+  }
+
+  .apertura--con-foto .arco {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: 24rem;
+  }
+}
+
+/* ==========================================================================
+   Ritratto ad arco con contorno salvia "fuori registro"
+   ========================================================================== */
+.arco {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  isolation: isolate;
+}
+
+.arco picture,
+.arco img {
+  width: 100%;
+  height: 100%;
+}
+
+.arco img {
+  object-fit: cover;
+  object-position: var(--fuoco, 50% 30%);
+  border-radius: var(--arco);
+  background: var(--sabbia);
+}
+
+.arco::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid var(--salvia);
+  border-radius: var(--arco);
+  transform: translate(0.7rem, -0.6rem) rotate(1.6deg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Foto rettangolari
+   ========================================================================== */
+.foto {
+  margin: 0;
+}
+
+.foto img {
+  width: 100%;
+  border-radius: var(--raggio);
+  object-fit: cover;
+  background: var(--sabbia);
+}
+
+.foto figcaption {
+  margin-top: 0.75rem;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+/* ==========================================================================
+   HOME — split stage
+   ========================================================================== */
+.split {
+  position: relative;
+}
+
+.palco {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(3rem, 5vw, 5rem);
+    max-width: var(--larghezza);
+    margin-inline: auto;
+    padding-inline: var(--margine);
+  }
+
+  .split .split__testo {
+    padding-inline: 0;
+    min-width: 0;
+  }
+
+  .palco {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 1.5rem 0.9rem 1.5rem 0;
+  }
+
+  .palco__cornice {
+    position: relative;
+    height: 100%;
+    isolation: isolate;
+  }
+
+  .palco__cornice::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: 2px solid var(--salvia);
+    border-radius: var(--arco);
+    transform: translate(0.8rem, -0.7rem) rotate(0.9deg);
+    pointer-events: none;
+  }
+
+  .palco__foto {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--arco);
+    background: var(--sabbia);
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+
+  .palco__foto.attiva {
+    opacity: 1;
+  }
+
+  .palco__foto picture,
+  .palco__foto img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .palco__foto img {
+    object-fit: cover;
+    object-position: var(--fuoco, 50% 40%);
+  }
+
+  /* Il movimento lento della foto visibile */
+  @media (prefers-reduced-motion: no-preference) {
+    .palco__foto.attiva img {
+      animation: respiro 14s ease-out forwards;
+    }
+  }
+
+  .palco__didascalia {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 2;
+    max-width: calc(100% - 2.5rem);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--carta);
+    color: var(--inchiostro);
+    font-size: var(--t-piccolo);
+  }
+
+  .solo-telefono {
+    display: none !important;
+  }
+}
+
+@keyframes respiro {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Sezioni della colonna di lettura in home */
+.split__testo {
+  padding-inline: var(--margine);
+}
+
+.blocco {
+  padding-bottom: var(--sezione);
+}
+
+.blocco--ultimo {
+  padding-bottom: clamp(4rem, 8vw, 8rem);
+}
+
+.home-campo {
+  margin-inline: calc(var(--margine) * -1);
+  margin-bottom: var(--sezione);
+  padding: clamp(1.25rem, 4vw, 3rem) var(--margine);
+  background: var(--sabbia);
+}
+
+.home-campo a:not(.btn):not(.voce-area) {
+  color: var(--terracotta-profondo);
+}
+
+@media (min-width: 64rem) {
+  .home-campo {
+    margin-inline: 0;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--raggio);
+  }
+}
+
+.solo-desktop {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .solo-desktop {
+    display: block;
+  }
+}
+
+/* Apertura della home */
+.eroe {
+  padding-block: clamp(1rem, 4vw, 4rem) clamp(4rem, 8vw, 7rem);
+}
+
+.eroe__griglia {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.eroe__griglia > .arco {
+  order: -1;
+  width: min(9.5rem, 40%);
+  margin-inline: auto 0.9rem;
+}
+
+.eroe .tratto {
+  margin-top: 0.25rem;
+}
+
+.eroe__intro {
+  max-width: 30em;
+}
+
+.eroe .azioni {
+  margin-top: 2rem;
+}
+
+.eroe__albo {
+  margin-top: 2.25rem;
+  max-width: 30em;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+@media (min-width: 40rem) {
+  .eroe__griglia > .arco {
+    width: 11rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .eroe {
+    min-height: calc(100svh - 5rem);
+    display: flex;
+    align-items: center;
+    padding-block: 2rem 6rem;
+  }
+
+  .eroe h1 {
+    max-width: 9.5em;
+  }
+}
+
+/* A chi mi rivolgo */
+.destinatari {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.destinatari li {
+  display: grid;
+  gap: 0.35rem;
+}
+
+@media (min-width: 40rem) {
+  .destinatari {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2.5rem;
+  }
+}
+
+.destinatari__nota {
+  margin-top: 2.5rem;
+  padding: 1.1rem 1.35rem;
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  max-width: 34em;
+}
+
+/* Aree: il foglio su campo sabbia */
+.campo {
+  background: var(--sabbia);
+}
+
+.campo a:not(.btn) {
+  color: var(--terracotta-profondo);
+}
+
+.foglio {
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: var(--raggio);
+  background: var(--carta);
+}
+
+.foglio a.voce-area {
+  color: var(--inchiostro);
+}
+
+.aree-breve {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 2rem;
+}
+
+.voce-area {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.9rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
+.voce-area h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.3s var(--curva), color 0.2s ease;
+}
+
+.voce-area h3::after {
+  content: '→';
+  font-family: var(--f-testo);
+  color: var(--terracotta-scuro);
+  opacity: 0.7;
+  transition: transform 0.3s var(--curva), opacity 0.2s ease;
+}
+
+.voce-area:hover h3 {
+  color: var(--terracotta-profondo);
+  transform: translateX(6px);
+}
+
+.voce-area:hover h3::after {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+.voce-area p {
+  color: var(--inchiostro-tenue);
+}
+
+.foglio .vai {
+  margin-top: 1.5rem;
+}
+
+/* Come lavoro: la lettera */
+.lettera {
+  max-width: 34em;
+}
+
+.lettera h2 {
+  margin-bottom: 1.75rem;
+}
+
+.lettera__testo p + p {
+  margin-top: 1.1em;
+}
+
+.lettera__fatti {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.lettera__fatti li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.lettera__fatti li::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--salvia);
+  transform: translateY(-0.1em);
+}
+
+.firma {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.firma img {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.firma__nome {
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  font-style: italic;
+  font-weight: 380;
+  line-height: 1.2;
+}
+
+.firma__ruolo {
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.lettera .vai {
+  margin-top: 1.5rem;
+}
+
+/* Come iniziare: il foglietto dei passi */
+.passi-sezione {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.passi-sezione__intro p {
+  margin-top: 1rem;
+  max-width: 26em;
+}
+
+.foglietto {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.foglietto__gruppo + .foglietto__gruppo {
+  margin-top: 1.75rem;
+}
+
+.foglietto__quando {
+  font-family: var(--f-testo);
+  font-size: var(--t-testo);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.foglietto__righe {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.foglietto__riga {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.foglietto__cosa {
+  flex: 1 1 100%;
+}
+
+@media (min-width: 40rem) {
+  .foglietto__cosa {
+    flex: 1 1 14rem;
+  }
+
+  .foglietto__valore {
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+}
+
+.foglietto__valore {
+  flex: 1 1 100%;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.foglietto__chiusura {
+  margin-top: 2rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--inchiostro);
+  color: var(--carta);
+  font-weight: 600;
+}
+
+.passi-sezione .vai {
+  margin-top: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .passi-sezione--larga {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+}
+
+/* ==========================================================================
+   Chiusura: i contatti sul campo inchiostro
+   ========================================================================== */
+.chiusura {
+  background: var(--inchiostro);
+  color: var(--carta);
+  padding-block: clamp(4.5rem, 3rem + 7vw, 9rem);
+}
+
+.chiusura a {
+  color: var(--terracotta-chiara);
+}
+
+.chiusura a:hover {
+  color: #fff;
+}
+
+.chiusura :focus-visible {
+  outline-color: var(--terracotta-chiara);
+}
+
+.chiusura h2 {
+  max-width: 14em;
+}
+
+.chiusura__testo {
+  margin-top: 1.25rem;
+  max-width: 30em;
+}
+
+.chiusura__email {
+  display: block;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  font-family: var(--f-titoli);
+  font-size: var(--t-display);
+  font-weight: 320;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.chiusura__email span {
+  display: inline-block;
+}
+
+.chiusura__email:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.chiusura__righe {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.chiusura .btn {
+  background: var(--carta);
+  border-color: var(--carta);
+  color: var(--inchiostro);
+}
+
+.chiusura .btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--inchiostro);
+}
+
+.chiusura .btn--contorno {
+  background: transparent;
+  border-color: var(--carta);
+  color: var(--carta);
+}
+
+.chiusura .btn--contorno:hover {
+  background: var(--carta);
+  color: var(--inchiostro);
+}
+
+.chiusura__nota {
+  max-width: 36em;
+  font-size: var(--t-piccolo);
+  color: var(--nota-su-inchiostro);
+}
+
+@media (min-width: 64rem) {
+  .chiusura__righe {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2rem 4rem;
+  }
+
+  .chiusura__nota {
+    justify-self: end;
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
+   Piè di pagina: foto a metà, menu a metà
+   ========================================================================== */
+.piede {
+  background: var(--carta-2);
+}
+
+.piede__griglia {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(2rem, 5vw, 4rem) 0;
+}
+
+.piede__foto {
+  margin: 0;
+  height: 15rem;
+}
+
+.piede__foto picture,
+.piede__foto img {
+  width: 100%;
+  height: 100%;
+}
+
+.piede__foto img {
+  border-radius: var(--raggio);
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+
+.piede__corpo {
+  padding-bottom: 2rem;
+}
+
+.piede__nome {
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  line-height: 1.2;
+}
+
+.piede__ruolo {
+  margin-top: 0.25rem;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.piede__menu {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 2rem;
+}
+
+.piede__menu a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--inchiostro);
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  text-decoration: none;
+  transition: transform 0.3s var(--curva), color 0.2s ease;
+}
+
+.piede__menu a:hover {
+  color: var(--terracotta-scuro);
+  transform: translateX(6px);
+}
+
+.piede__blocchi {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  font-size: var(--t-piccolo);
+}
+
+.piede__blocchi h2 {
+  font-family: var(--f-testo);
+  font-size: var(--t-piccolo);
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 0.35rem;
+}
+
+.piede__blocchi a {
+  color: var(--inchiostro);
+}
+
+.piede__blocchi a:hover {
+  color: var(--terracotta-scuro);
+}
+
+.piede__lista {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.piede__lista a,
+.piede__blocchi address + a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.piede__legale {
+  margin-top: 2.5rem;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.piede__legale p + p {
+  margin-top: 0.75rem;
+}
+
+.piede__legale a {
+  color: var(--inchiostro-tenue);
+  margin-right: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .piede__blocchi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .piede__griglia {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    padding-block: 4.5rem 0;
+  }
+
+  .piede__foto {
+    height: auto;
+    min-height: 32rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .piede__corpo {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* ==========================================================================
+   Pagine interne: blocchi condivisi
+   ========================================================================== */
+/* Titolo a sinistra (appiccicoso su desktop), contenuto a destra */
+.due-colonne {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .due-colonne {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .due-colonne > h2,
+  .due-colonne > .due-colonne__lato {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+  }
+}
+
+.testo-lungo p + p {
+  margin-top: 1.1em;
+}
+
+/* Foto accanto al testo */
+.affiancato {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 64rem) {
+  .affiancato {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .affiancato--inverso > :first-child {
+    order: 2;
+  }
+}
+
+.nota {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  font-size: var(--t-piccolo);
+  line-height: 1.5;
+}
+
+.campo .nota {
+  background: var(--carta);
+}
+
+/* Aree di intervento */
+.indice {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.indice a {
+  display: flex;
+  align-items: center;
+  min-height: 2.9rem;
+  color: var(--inchiostro);
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  text-decoration: none;
+  transition: transform 0.3s var(--curva), color 0.2s ease;
+}
+
+.indice a:hover,
+.indice a[aria-current='true'] {
+  color: var(--terracotta-scuro);
+  transform: translateX(6px);
+}
+
+.indice__titolo {
+  font-family: var(--f-testo);
+  font-size: var(--t-piccolo);
+  font-weight: 600;
+  color: var(--inchiostro-tenue);
+  margin-bottom: 0.5rem;
+}
+
+.aree-elenco {
+  display: grid;
+  gap: 1rem;
+}
+
+.area {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--raggio);
+  max-width: 44rem;
+}
+
+.area:nth-child(odd) {
+  background: var(--carta-2);
+}
+
+.area h2 {
+  font-size: var(--t-sezione);
+  margin-bottom: 1rem;
+}
+
+.area .nota {
+  background: var(--carta);
+}
+
+.area:nth-child(even) .nota {
+  background: var(--carta-2);
+}
+
+@media (min-width: 64rem) {
+  .aree-pagina {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .aree-pagina .indice-blocco {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+.aree-pagina .indice-blocco {
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 64rem) {
+  .aree-pagina .indice-blocco {
+    margin-bottom: 0;
+  }
+}
+
+/* Tariffe */
+.tariffe {
+  margin: 1.75rem 0 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.tariffe__riga {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.6rem;
+}
+
+.tariffe dt {
+  font-weight: 400;
+}
+
+.tariffe dd {
+  margin: 0;
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  white-space: nowrap;
+}
+
+/* Luogo: studio e online */
+.luoghi {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.luoghi h3 {
+  margin-bottom: 0.6rem;
+}
+
+.luoghi .vai {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 48rem) {
+  .luoghi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+/* FAQ */
+.faq {
+  max-width: 48rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.faq__voce {
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  transition: background-color 0.25s ease;
+}
+
+.faq__voce[open] {
+  background: var(--sabbia);
+}
+
+.faq__voce summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding: 1rem clamp(1.1rem, 3vw, 1.75rem);
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+  border-radius: var(--raggio);
+}
+
+.faq__voce summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq__voce summary::after {
+  content: '+';
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--carta);
+  font-family: var(--f-testo);
+  font-size: var(--t-voce);
+  line-height: 1;
+  color: var(--terracotta-scuro);
+  transition: transform 0.3s var(--curva);
+}
+
+.faq__voce[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq__risposta {
+  padding: 0 clamp(1.1rem, 3vw, 1.75rem) 1.5rem;
+  max-width: var(--misura);
+}
+
+.faq__risposta > * + * {
+  margin-top: 0.75em;
+}
+
+.faq__risposta a {
+  color: var(--terracotta-profondo);
+}
+
+.faq__contatti {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Contatti */
+.recapiti {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.recapiti a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--raggio);
+  background: var(--carta-2);
+  color: var(--inchiostro);
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.25s var(--curva);
+}
+
+.recapiti a:hover {
+  background: var(--sabbia);
+  color: var(--inchiostro);
+  transform: translateX(4px);
+}
+
+.recapiti__etichetta {
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.recapiti__valore {
+  font-family: var(--f-titoli);
+  font-size: var(--t-voce);
+  overflow-wrap: anywhere;
+}
+
+.contatti-griglia {
+  display: grid;
+  gap: 3.5rem;
+}
+
+@media (min-width: 64rem) {
+  .contatti-griglia {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 7vw, 7rem);
+    align-items: start;
+  }
+}
+
+.studio-blocco h2 {
+  margin-bottom: 1rem;
+}
+
+.studio-blocco address {
+  margin-bottom: 1.25rem;
+}
+
+.studio-blocco .foto {
+  margin-top: 2rem;
+}
+
+/* Il messaggio guidato */
+.messaggio {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: var(--raggio);
+  background: var(--sabbia);
+}
+
+.messaggio h2 {
+  margin-bottom: 0.75rem;
+}
+
+.messaggio a:not(.btn) {
+  color: var(--terracotta-profondo);
+}
+
+.scelta {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.scelta legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.scelta__opzioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pillola {
+  position: relative;
+}
+
+.pillola input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pillola span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.05rem;
+  border: 1.5px solid var(--bordo-campo);
+  border-radius: 999px;
+  background: var(--carta);
+  font-size: var(--t-testo);
+  line-height: 1.25;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s var(--curva);
+}
+
+.pillola:hover span {
+  border-color: var(--inchiostro);
+}
+
+.pillola input:checked + span {
+  background: var(--inchiostro);
+  border-color: var(--inchiostro);
+  color: var(--carta);
+}
+
+.pillola input:active + span {
+  transform: scale(0.97);
+}
+
+.pillola input:focus-visible + span {
+  outline: 3px solid var(--terracotta-scuro);
+  outline-offset: 3px;
+}
+
+.campo-testo {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.campo-testo label {
+  font-weight: 600;
+}
+
+.campo-testo input,
+.campo-testo textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.95rem;
+  border: 1.5px solid var(--bordo-campo);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--inchiostro);
+  font: inherit;
+  font-size: 1.0625rem;
+  transition: border-color 0.2s ease;
+}
+
+.campo-testo textarea {
+  min-height: 9rem;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.campo-testo input:focus-visible,
+.campo-testo textarea:focus-visible {
+  border-color: var(--inchiostro);
+  border-radius: 0.75rem;
+}
+
+.campo-testo__aiuto {
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.messaggio__avviso {
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  background: var(--carta);
+  line-height: 1.5;
+}
+
+.messaggio .azioni {
+  margin-top: 1.5rem;
+}
+
+.messaggio .azioni .btn {
+  flex: 1 1 13rem;
+}
+
+/* Testi legali */
+.legale {
+  padding-block: clamp(2rem, 6vw, 5rem) var(--sezione);
+}
+
+.legale > * {
+  max-width: var(--misura);
+}
+
+.legale h1 {
+  font-size: var(--t-display);
+}
+
+.legale__data {
+  margin-top: 0.75rem;
+  font-size: var(--t-piccolo);
+  color: var(--inchiostro-tenue);
+}
+
+.legale h2 {
+  margin-top: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: var(--t-voce);
+}
+
+.legale ul {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.legale li + li {
+  margin-top: 0.4rem;
+}
+
+.legale p + ul,
+.legale ul + p,
+.legale address + p {
+  margin-top: 1em;
+}
+
+/* 404 */
+.non-trovata {
+  padding-block: clamp(3rem, 10vw, 7rem) var(--sezione);
+}
+
+.non-trovata > * {
+  max-width: var(--misura);
+}
+
+.non-trovata .azioni {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Entrata delle sezioni (solo con JavaScript e senza riduzione del movimento)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-entra] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity var(--durata) var(--curva), transform var(--durata) var(--curva);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  .js [data-entra].visto {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Stampa: niente barre fisse */
+@media print {
+  .barra,
+  .menu-btn,
+  .palco,
+  .piede__foto {
+    display: none !important;
+  }
+
+  body {
+    padding: 0;
+  }
+}
+
+/* Foglietto dei passi su campo sabbia */
+.campo .foglietto,
+.home-campo .foglietto {
+  background: var(--carta);
+}
+
+/* Luoghi in una sola colonna accanto alla foto */
+@media (min-width: 64rem) {
+  .luoghi--colonna {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+}
+
+/* Contatti: recapiti e studio a sinistra, messaggio a destra */
+@media (min-width: 64rem) {
+  .contatti-griglia {
+    grid-template-areas:
+      'recapiti messaggio'
+      'studio messaggio';
+    grid-template-rows: auto 1fr;
+  }
+
+  .contatti-recapiti {
+    grid-area: recapiti;
+  }
+
+  .messaggio {
+    grid-area: messaggio;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .studio-blocco {
+    grid-area: studio;
+  }
+}
+
+/* Foto accanto al titolo appiccicoso */
+.foto--lato {
+  margin-top: 2.5rem;
+  max-width: 22rem;
+}
+
+.foto--lato img,
+.foto--alta img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 40%;
+}
+
+
+.faq-altro {
+  margin-top: 2.5rem;
+  max-width: 34em;
+}
+
+.riscrivi {
+  margin-left: 0.35rem;
+  padding: 0.35rem 0;
+  border: 0;
+  background: none;
+  color: var(--terracotta-profondo);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.riscrivi[hidden] {
+  display: none;
+}
+
+/* Riduci movimento: la foto della home cambia senza dissolvenza */
+@media (prefers-reduced-motion: reduce) {
+  .palco__foto {
+    transition: none;
+  }
+}
+
+/* Foto dello studio dentro la colonna (telefono e tablet): mai più alte di uno schermo */
+.blocco .foto img {
+  aspect-ratio: 4 / 5;
+  max-height: min(34rem, 75svh);
+  object-position: 50% 55%;
+}

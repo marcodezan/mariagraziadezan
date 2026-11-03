@@ -1,0 +1,6 @@
+# Versione parallela del sito: non indicizzata.
+# Al passaggio definitivo sostituire con "Allow: /" e togliere il noindex dalle pagine.
+User-agent: *
+Disallow: /
+
+Sitemap: https://www.mariagraziadezan.it/sitemap.xml
