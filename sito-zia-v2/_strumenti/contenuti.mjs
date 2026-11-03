@@ -48,9 +48,23 @@ export const notaMinori =
   'Per i minorenni il percorso richiede il consenso dei genitori o di chi esercita la responsabilità genitoriale.';
 
 export const home = {
-  titolo: 'Maria Grazia De Zan, psicologa',
+  // Barra in alto, su tutte le pagine
+  avviso: 'Ricevo su appuntamento ad Acilia (Roma) e online',
+  etichetta: 'Psicologa clinica ad Acilia (Roma) e online',
+  titolo: 'Ogni difficoltà ha una storia. Capiamola insieme.',
   intro:
-    'Ogni difficoltà ha una storia, e spesso la si capisce guardando le relazioni in cui è nata. Ricevo adolescenti, adulti, coppie e famiglie nel mio studio ad Acilia e online.',
+    'Sono Maria Grazia De Zan, psicologa clinica con formazione sistemico-relazionale. Ricevo adolescenti, adulti, coppie e famiglie nel mio studio ad Acilia e online.',
+  garanzie: [
+    'Iscritta all’Ordine degli Psicologi del Lazio, n. 14656',
+    'Oltre quindici anni di esperienza clinica ed educativa',
+    'In studio ad Acilia oppure online',
+  ],
+  biglietto: 'Colloqui di 60 minuti, su appuntamento',
+
+  empatiaTitolo: 'Non serve sapere già cosa dire.',
+  empatia:
+    'Capita di attraversare periodi in cui le cose pesano più del solito: un figlio che si chiude, una coppia che non riesce più a parlarsi, una stanchezza che non passa. Il primo colloquio serve a mettere ordine, con i tuoi tempi e senza giudizio.',
+
   destinatariTitolo: 'A chi mi rivolgo',
   destinatari: [
     {
@@ -71,17 +85,49 @@ export const home = {
     },
   ],
   genitori: 'Ricevo anche i genitori che vogliono capire cosa sta vivendo un figlio e come stargli accanto.',
+
   areeTitolo: 'Di cosa mi occupo',
   areeIntro: 'Sono gli ambiti in cui lavoro più spesso, dopo oltre quindici anni tra studio, scuola e famiglie.',
-  lavoroTitolo: 'Come lavoro',
-  lavoro: [
-    'Mi sono formata nell’approccio sistemico-relazionale. Quando mi porti una difficoltà, la guardiamo anche dentro le relazioni in cui è nata: la famiglia, la coppia, la scuola.',
-    'Insieme proviamo a capire come comunicano le persone intorno a te, come si sostengono e come, a volte senza volerlo, si ostacolano. Nessuno è sotto accusa.',
-    'Ascolto senza giudicare e parto da quello che già funziona, in te e intorno a te. Su questo costruiamo un percorso adatto alla tua situazione.',
+  areeAiuto: {
+    titolo: 'Non sai da dove cominciare?',
+    testo: 'Chiamami o scrivimi: ne parliamo al primo contatto e capiamo insieme da dove partire.',
+  },
+
+  chiTitolo: 'Piacere, sono Maria Grazia',
+  chi: [
+    'Da oltre quindici anni lavoro con le persone e con le loro famiglie, tra lo studio, la scuola e i servizi per i ragazzi.',
+    'Mi sono formata nell’approccio sistemico-relazionale: quando mi porti una difficoltà, la guardiamo anche dentro le relazioni in cui è nata, e partiamo da quello che già funziona, in te e intorno a te.',
   ],
-  lavoroFatti: ['In studio ad Acilia, presso Poliofficina', 'Online, in videochiamata', 'Incontri di 60 minuti'],
+  credenziali: [
+    'Laurea in Psicologia alla Sapienza di Roma, 2004',
+    'Iscritta all’Ordine degli Psicologi del Lazio dal 2007, n. 14656',
+    'Specializzanda in Psicoterapia Relazionale presso l’I.P.R. di Roma',
+    'Coordinatrice delle attività educative di una scuola primaria di Roma dal 2016',
+  ],
+
   passiTitolo: 'Come iniziare',
   passiIntro: 'Dal primo messaggio alla scelta di proseguire, senza fretta.',
+  passiNumerati: [
+    {
+      titolo: 'Il primo contatto',
+      testo: 'Mi chiami, mi scrivi su WhatsApp o per email e fissiamo un appuntamento.',
+    },
+    {
+      titolo: 'Il primo colloquio',
+      testo: 'Un’ora, in studio ad Acilia oppure online, per ascoltare la tua richiesta e conoscerci.',
+    },
+    {
+      titolo: 'Il percorso',
+      testo: 'Valutiamo insieme se e come proseguire, concordando obiettivi, frequenza e modalità degli incontri.',
+    },
+  ],
+
+  studioTitolo: 'Lo studio ad Acilia',
+  studioTesto:
+    'Ricevo presso Poliofficina, in Via G. Bruno Ferrari 43, su appuntamento. Se ti è più comodo, il colloquio si può fare anche online, in videochiamata, con la stessa cura e la stessa riservatezza.',
+
+  faqTitolo: 'Domande frequenti',
+  faqScelte: [0, 3, 4, 2],
 };
 
 // I passi compaiono in home e nella pagina del primo colloquio

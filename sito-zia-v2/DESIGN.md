@@ -11,10 +11,10 @@
 > | Claude (tela crema editoriale) | ritmo da rivista, tracking negativo sui titoli, separazione delle superfici per passo di tono e non per bordi |
 > | Airbnb (calore umano) | pulsanti a pillola grandi e amichevoli, contatti chiari e raggiungibili col pollice |
 >
-> Direzione di composizione (taste-skill, seed 626380582): **split stage**. Su desktop, nella home,
-> metà schermo resta ferma su una foto vera dello studio mentre l'altra metà scorre. Idea:
-> *la stanza dei colloqui, con le sue tre sedie rosa, diventa la metà dello schermo che non si muove*:
-> il visitatore legge restando, in un certo senso, già nella stanza.
+> Composizione della home: schemi ricorrenti nei siti di terapeuti privati ben curati (Abby Wilson
+> Therapy, Courtney Witt Counseling, Therapy with Gayane): foto professionale con blocco di colore,
+> credenziali vicino al pulsante, servizi in schede, passi numerati, informazioni pratiche. La prima
+> versione ("split stage" della taste-skill) è stata scartata.
 
 ## 1. Visual Theme & Atmosphere
 
@@ -81,7 +81,8 @@ azioni e tratto.
 - Una sola forma di pulsante (pillola) su tutto il sito.
 
 ### Cards & Containers
-- Niente card in griglia. Le superfici si distinguono per **passo di tono** (Carta → Carta 2 → Sabbia), mai per bordo o ombra.
+- In home le schede (raggio 1.25rem, padding 1.75rem) sono bianche su Carta o Carta su Sabbia; nelle
+  pagine interne le superfici si distinguono per **passo di tono** (Carta → Carta 2 → Sabbia).
 - **Foglio**: un riquadro Carta su campo Sabbia, angoli `1rem`, padding `clamp(1.5rem, 4vw, 4rem)`. Usato per l'elenco delle aree e per i passi.
 - **Nota**: fondo Carta 2, padding `1rem 1.25rem`, angoli `1rem`, testo Piccolo (es. consenso per i minorenni).
 
@@ -112,13 +113,15 @@ azioni e tratto.
 
 ### Page Composition
 - Pagine: Home, Chi sono, Aree di intervento, Il primo colloquio, Domande frequenti, Contatti, Privacy, Cookie, 404.
-- **Home (split stage)**: su ≥64rem la pagina è divisa 52/48. Colonna destra `position: sticky; top: 0; height: 100svh`
-  con una foto vera a tutta altezza (angoli 1rem, margine 0.75rem), che cambia con dissolvenza lenta quando arriva la sezione
-  corrispondente: ritratto → studio con i diplomi → stanza con le sedie rosa. La colonna sinistra scorre e contiene:
-  apertura (`h1`, frase, azioni, Albo) → A chi mi rivolgo → Aree (foglio) → Come lavoro (lettera firmata) → Come iniziare (foglio dei passi).
-  Poi la split si chiude e la sezione Contatti corre a tutta larghezza sul campo Inchiostro.
-- Sotto 64rem la foto diventa un pannello in alto (ritratto ad arco a destra del titolo, piccolo) e le sezioni si impilano;
-  le foto di studio compaiono dentro le sezioni.
+- **Home (seconda versione, sugli schemi dei siti di terapeuti)**: barra d'avviso inchiostro →
+  apertura a due colonne (riga luogo/servizio con pallino salvia, `h1` di 3 righe al massimo a
+  `clamp(2.25rem, 1.45rem + 2.9vw, 3.6rem)`, intro 18–21px, pulsante "Prenota" + link telefono,
+  tre credenziali con spunta; a destra ritratto 4:5 con raggio 1.5rem, blocco sabbia dietro, contorno
+  salvia sfalsato e biglietto bianco sovrapposto) → frase empatica centrata su Carta 2 → quattro
+  schede bianche "A chi mi rivolgo" con figure stilizzate → aree in schede Carta su campo Sabbia, più
+  una scheda Inchiostro "Non sai da dove cominciare?" → presentazione con foto e credenziali → tre
+  passi numerati (cerchio Terracotta scuro) su Carta 2 → lo studio con icone informative e collage di
+  tre foto → quattro domande frequenti su Carta 2 → chiusura Inchiostro.
 - Pagine interne: apertura (h1 + tratto + lead, eventualmente ritratto ad arco a destra) → sezioni alternate in composizione
   (colonna + titolo appiccicoso, foglio su campo, foto + testo) → chiusura "Prenota" condivisa.
 
@@ -169,14 +172,15 @@ Niente vetro, niente sfocature, niente gradienti.
 - Mai recensioni, testimonianze, numeri inventati o promesse di risultati.
 - Niente eyebrow, numerazioni 01/02/03, monospace, etichette maiuscole spaziate.
 - Niente filetti sottili come separatori di sezione (eccezione: campi del modulo).
-- Niente card con icona, niente icone del cervello, niente foto stock di persone.
+- Niente icone del cervello o cliniche, niente foto stock di persone. Le icone sono a tratto, disegnate
+  nel sito (spunta, luogo, orologio, calendario, video, euro, figure stilizzate).
 - Niente gradienti, ombre su elementi fermi, glassmorphism, parallax vistosi.
 
 ## 8. Responsive Behavior
 
 - Mobile first. Punti di rottura: `40rem` (640px), `48rem` (768px), `64rem` (1024px), `80rem` (1280px).
 - < 80rem: menu a pulsante, barra contatti fissa in basso (il `body` ha `padding-bottom` pari alla barra + safe area; `scroll-padding-bottom` evita che copra il focus).
-- ≥ 64rem: split stage in home, titoli appiccicosi nelle due colonne.
+- ≥ 64rem: apertura della home a due colonne, titoli appiccicosi nelle due colonne delle pagine interne.
 - ≥ 80rem: menu in linea con il pulsante "Prenota un colloquio", niente barra in basso. Il telefono in testata compare da 100rem.
 - Bersagli tattili ≥ 44×44px. Nessuno scroll orizzontale a 320px.
 - `prefers-reduced-motion: reduce`: nessuna traslazione, nessuna dissolvenza della foto, contenuti subito visibili.
@@ -186,6 +190,6 @@ Niente vetro, niente sfocature, niente gradienti.
 - Colori: fondo `#FBF8F3`, testo `#2C4A6E`, azione `#9A5638` (hover `#7E4429`), campi `#EADFCF` / `#F3ECE1`, campo scuro `#2C4A6E` con link `#E9B99F`.
 - Tipo: Fraunces 320–380 per titoli (tracking -0.015/-0.025em), Source Sans 3 400 a 18px per il testo, cinque misure.
 - Componenti: pulsanti a pillola, fogli su campo sabbia, ritratto ad arco con contorno salvia, tratto terracotta sotto l'h1.
-- Struttura: home split stage con foto ferma che cambia per sezione; pagine interne in colonna di lettura; contatti sempre a un tocco.
+- Struttura: home da studio professionale (apertura con credenziali, schede, passi numerati, info pratiche); pagine interne in colonna di lettura; contatti sempre a un tocco.
 - Prompt breve: "Sito calmo ed editoriale per una psicologa: carta calda, inchiostro blu jeans, serif leggero grande, molto spazio,
   foto vere dello studio, un solo accento terracotta per le azioni, nessun ornamento oltre al tratto a matita."

@@ -69,30 +69,6 @@
     });
   }
 
-  /* ---------- Home: la foto ferma cambia con la sezione ---------- */
-  var foto = document.querySelectorAll('.palco__foto');
-  var tappe = document.querySelectorAll('[data-foto]');
-  if (foto.length && tappe.length && 'IntersectionObserver' in window) {
-    var mostra = function (n) {
-      foto.forEach(function (f, i) {
-        var attiva = i === n;
-        f.classList.toggle('attiva', attiva);
-        f.setAttribute('aria-hidden', attiva ? 'false' : 'true');
-      });
-    };
-    var osservaTappe = new IntersectionObserver(
-      function (voci) {
-        voci.forEach(function (v) {
-          if (v.isIntersecting) mostra(Number(v.target.getAttribute('data-foto')));
-        });
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-    tappe.forEach(function (t) {
-      osservaTappe.observe(t);
-    });
-  }
-
   /* ---------- Contatti: il messaggio guidato ---------- */
   var modulo = document.getElementById('messaggio');
   if (modulo) {

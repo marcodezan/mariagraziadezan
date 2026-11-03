@@ -137,7 +137,10 @@ function testata(pre, percorso) {
       return `<li><a href="${pre}${href}"${attiva ? ' aria-current="page"' : ''}>${etichetta}</a></li>`;
     })
     .join('');
-  return `<header class="testata">
+  return `<div class="avviso">
+  <p class="contenitore avviso__riga"><span>${esc(home.avviso)}</span><span class="avviso__telefono">Chiama o scrivi al <a href="${dati.telefonoLink}">${dati.telefono}</a></span></p>
+</div>
+<header class="testata">
   <div class="contenitore testata__riga">
     <a class="marchio" href="${pre || './'}" aria-label="${dati.nomeCompleto}, psicologa: pagina iniziale">
       <span class="marchio__nome" translate="no">${dati.nome}</span>
@@ -327,100 +330,205 @@ const tabellaTariffe = `<dl class="tariffe">${dati.tariffe
 const pagine = [];
 
 /* ---------- Home ---------- */
+// Icone a tratto, disegnate qui: niente librerie esterne
+const svg = (d, classe = 'icona') =>
+  `<svg class="${classe}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
+const ic = {
+  spunta: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  orologio: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  luogo: svg('<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
+  video: svg('<rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m15.5 10.5 5-3v9l-5-3"/>'),
+  euro: svg('<path d="M16.5 7.2A6 6 0 1 0 16.5 16.8"/><path d="M5 10.5h8M5 13.5h8"/>'),
+  calendario: svg('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>'),
+  cuore: svg('<path d="M12 19.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10Z"/>'),
+};
+// Figure stilizzate per "A chi mi rivolgo": una, due, tre persone
+const persona = (x, y, s = 1) =>
+  `<circle cx="${x}" cy="${y}" r="${3.4 * s}"/><path d="M${x - 5.8 * s} ${y + 13 * s}a${5.8 * s} ${6.2 * s} 0 0 1 ${11.6 * s} 0"/>`;
+const figure = {
+  Adolescenti: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${persona(13, 10)}<path d="M20.5 4.5h8v5.5h-4.2l-2.3 2v-2h-1.5Z"/></svg>`,
+  Adulti: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${persona(16, 9.5)}</svg>`,
+  Coppie: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${persona(10.5, 9.5)}${persona(21.5, 9.5)}</svg>`,
+  Famiglie: `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">${persona(8.5, 8.5, 0.9)}${persona(23.5, 8.5, 0.9)}${persona(16, 15, 0.65)}</svg>`,
+};
+
 pagine.push(
   pagina({
     percorso: '',
     titolo: 'Psicologa ad Acilia (Roma) e online | Dott.ssa Maria Grazia De Zan',
     descrizione:
       'Psicologa clinica sistemico-relazionale ad Acilia (Roma) e online. Colloqui per adolescenti, adulti, coppie e famiglie; sostegno alla genitorialità.',
-    corpo: (pre) => `<div class="split">
-  <div class="split__testo">
-    <section class="eroe" data-foto="0">
-      <div class="eroe__griglia">
-        <h1>${esc(home.titolo)}</h1>
-        <figure class="arco solo-telefono" style="--fuoco: 50% 30%">${foto(pre, 'ritratto', {
-          prioritaria: true,
-          sizes: '11rem',
-        })}</figure>
-        <div class="eroe__resto">
-          ${tratto}
-          <p class="lead eroe__intro">${esc(home.intro)}</p>
-          <div class="azioni">
-            <a class="btn" href="${pre}contatti/#messaggio">Prenota un primo colloquio</a>
-            <a class="btn btn--contorno" href="${dati.telefonoLink}">${icona.telefono}Chiama ${dati.telefono}</a>
-          </div>
-          <p class="eroe__albo">Iscritta all’${dati.albo.ordine} dal ${dati.albo.dal}, n.&nbsp;${dati.albo.numero}</p>
-        </div>
+    corpo: (pre) => `<section class="h-eroe" aria-labelledby="eroe-titolo">
+  <div class="contenitore h-eroe__griglia" data-gruppo>
+    <div>
+      <p class="h-eroe__etichetta" data-entra>${esc(home.etichetta)}</p>
+      <h1 id="eroe-titolo" data-entra>${esc(home.titolo)}</h1>
+      ${tratto}
+      <p class="h-eroe__intro" data-entra>${esc(home.intro)}</p>
+      <div class="azioni" data-entra>
+        <a class="btn" href="${pre}contatti/#messaggio">${ic.calendario}Prenota un primo colloquio</a>
+        <a class="h-eroe__telefono" href="${dati.telefonoLink}">${icona.telefono}oppure chiama il&nbsp;<span>${dati.telefono}</span></a>
       </div>
-    </section>
-
-    <section class="blocco" aria-labelledby="chi-titolo" data-foto="0" data-gruppo>
-      <h2 id="chi-titolo" data-entra>${esc(home.destinatariTitolo)}</h2>
-      <ul class="destinatari">
-        ${home.destinatari
-          .map((d) => `<li data-entra><h3>${esc(d.nome)}</h3><p>${esc(d.testo)}</p></li>`)
-          .join('')}
+      <ul class="garanzie" data-entra>
+        ${home.garanzie.map((g) => `<li>${ic.spunta}<span>${esc(g)}</span></li>`).join('')}
       </ul>
-      <p class="destinatari__nota" data-entra>${esc(home.genitori)}</p>
-    </section>
-
-    <section class="blocco home-campo" aria-labelledby="aree-titolo" data-foto="1" data-gruppo>
-      <div class="foglio">
-        <h2 id="aree-titolo" data-entra>${esc(home.areeTitolo)}</h2>
-        <p class="tenue" style="margin-top:1rem" data-entra>${esc(home.areeIntro)}</p>
-        <ul class="aree-breve">
-          ${aree
-            .map(
-              (a) =>
-                `<li data-entra><a class="voce-area" href="${pre}aree-di-intervento/#${a.id}"><h3>${esc(a.titolo)}</h3><p>${esc(
-                  a.breve
-                )}</p></a></li>`
-            )
-            .join('')}
-        </ul>
-        <a class="vai" href="${pre}aree-di-intervento/" data-entra>Leggi tutte le aree di intervento</a>
-      </div>
-    </section>
-
-    <section class="blocco" aria-labelledby="lavoro-titolo" data-foto="1" data-gruppo>
-      <div class="lettera">
-        <h2 id="lavoro-titolo" data-entra>${esc(home.lavoroTitolo)}</h2>
-        <div class="lettera__testo" data-entra>${paragrafi(home.lavoro)}</div>
-        <ul class="lettera__fatti" data-entra>${home.lavoroFatti.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-        <div class="firma" data-entra>
-          ${foto(pre, 'viso', { alt: '', sizes: '3.5rem' })}
-          <div><p class="firma__nome">Maria Grazia De Zan</p><p class="firma__ruolo">Psicologa clinica</p></div>
-        </div>
-        <a class="vai" href="${pre}chi-sono/" data-entra>Il mio percorso e la mia formazione</a>
-      </div>
-      <figure class="foto solo-telefono" style="margin-top:3rem" data-entra>${foto(pre, 'studio-diplomi', {
-        sizes: '100vw',
-      })}<figcaption>Lo studio ad Acilia, presso Poliofficina.</figcaption></figure>
-    </section>
-
-    <section class="blocco blocco--ultimo" aria-labelledby="passi-titolo" data-foto="2" data-gruppo>
-      <div class="passi-sezione">
-        <div class="passi-sezione__intro">
-          <h2 id="passi-titolo" data-entra>${esc(home.passiTitolo)}</h2>
-          <p data-entra>${esc(home.passiIntro)}</p>
-        </div>
-        ${foglietto()}
-        <a class="vai" href="${pre}primo-colloquio/" data-entra>Cosa aspettarsi dal primo colloquio</a>
-      </div>
-      <figure class="foto solo-telefono" style="margin-top:3rem" data-entra>${foto(pre, 'studio-sedie', {
-        sizes: '100vw',
-      })}<figcaption>La stanza dei colloqui.</figcaption></figure>
-    </section>
-  </div>
-
-  <aside class="palco" aria-label="Foto di Maria Grazia De Zan e del suo studio">
-    <div class="palco__cornice">
-      <figure class="palco__foto attiva" style="--fuoco: 50% 28%">${foto(pre, 'ritratto', { sizes: '45vw', prioritaria: true })}<figcaption class="palco__didascalia">Maria Grazia De Zan</figcaption></figure>
-      <figure class="palco__foto" aria-hidden="true" style="--fuoco: 50% 45%">${foto(pre, 'studio-diplomi', { sizes: '45vw' })}<figcaption class="palco__didascalia">Lo studio ad Acilia, presso Poliofficina</figcaption></figure>
-      <figure class="palco__foto" aria-hidden="true" style="--fuoco: 50% 60%">${foto(pre, 'studio-sedie', { sizes: '45vw' })}<figcaption class="palco__didascalia">La stanza dei colloqui</figcaption></figure>
     </div>
-  </aside>
-</div>`,
+    <div class="h-eroe__foto" data-entra>
+      <div class="h-eroe__cornice">${foto(pre, 'ritratto', {
+        prioritaria: true,
+        sizes: '(min-width: 64rem) 30rem, 92vw',
+      })}</div>
+      <div class="biglietto">
+        <p class="biglietto__nome" translate="no">${dati.nomeCompleto}</p>
+        <p class="biglietto__ruolo">Psicologa clinica · Albo del Lazio n.&nbsp;${dati.albo.numero}</p>
+        <p class="biglietto__riga">${ic.orologio}${esc(home.biglietto)}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="h-empatia" aria-labelledby="empatia-titolo">
+  <div class="contenitore h-empatia__testo" data-gruppo>
+    <h2 id="empatia-titolo" data-entra>${esc(home.empatiaTitolo)}</h2>
+    <p data-entra>${esc(home.empatia)}</p>
+    <a class="vai" href="${pre}primo-colloquio/" data-entra>Cosa succede al primo colloquio</a>
+  </div>
+</section>
+
+<section class="h-sezione" aria-labelledby="chi-titolo">
+  <div class="contenitore" data-gruppo>
+    <div class="h-testa">
+      <h2 id="chi-titolo" data-entra>${esc(home.destinatariTitolo)}</h2>
+    </div>
+    <ul class="schede-persone">
+      ${home.destinatari
+        .map(
+          (d) => `<li class="scheda" data-entra>
+        <span class="scheda__icona">${figure[d.nome]}</span>
+        <h3>${esc(d.nome)}</h3>
+        <p>${esc(d.testo)}</p>
+      </li>`
+        )
+        .join('\n      ')}
+    </ul>
+    <p class="nota-genitori" data-entra>${ic.cuore}<span>${esc(home.genitori)}</span></p>
+  </div>
+</section>
+
+<section class="h-sezione campo" aria-labelledby="aree-titolo">
+  <div class="contenitore" data-gruppo>
+    <div class="h-testa h-testa--riga">
+      <div>
+        <h2 id="aree-titolo" data-entra>${esc(home.areeTitolo)}</h2>
+        <p style="margin-top:1rem" data-entra>${esc(home.areeIntro)}</p>
+      </div>
+      <a class="vai" href="${pre}aree-di-intervento/" data-entra>Tutte le aree di intervento</a>
+    </div>
+    <ul class="schede-aree">
+      ${aree
+        .map(
+          (a) => `<li data-entra><a class="scheda-area" href="${pre}aree-di-intervento/#${a.id}">
+        <h3>${esc(a.titolo)}</h3>
+        <p>${esc(a.breve)}</p>
+        <span class="scheda-area__vai">Approfondisci</span>
+      </a></li>`
+        )
+        .join('\n      ')}
+      <li data-entra><div class="scheda-aiuto">
+        <h3>${esc(home.areeAiuto.titolo)}</h3>
+        <p>${esc(home.areeAiuto.testo)}</p>
+        <div class="azioni">
+          <a class="btn" href="${dati.telefonoLink}">${icona.telefono}Chiama</a>
+          <a class="btn btn--contorno" href="${pre}contatti/#messaggio">Scrivimi</a>
+        </div>
+      </div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="h-sezione" aria-labelledby="presentazione-titolo">
+  <div class="contenitore h-chi" data-gruppo>
+    <figure class="h-chi__foto" data-entra>
+      ${foto(pre, 'alla-scrivania', { sizes: '(min-width: 64rem) 28rem, 92vw' })}
+    </figure>
+    <div>
+      <h2 id="presentazione-titolo" data-entra>${esc(home.chiTitolo)}</h2>
+      <div class="testo-lungo misura" data-entra>${paragrafi(home.chi)}</div>
+      <ul class="credenziali misura" data-entra>
+        ${home.credenziali.map((c) => `<li>${ic.spunta}<span>${esc(c)}</span></li>`).join('')}
+      </ul>
+      <a class="vai" href="${pre}chi-sono/" data-entra>Il mio percorso e la mia formazione</a>
+    </div>
+  </div>
+</section>
+
+<section class="h-sezione h-passi" aria-labelledby="passi-titolo">
+  <div class="contenitore" data-gruppo>
+    <div class="h-testa">
+      <h2 id="passi-titolo" data-entra>${esc(home.passiTitolo)}</h2>
+      <p data-entra>${esc(home.passiIntro)}</p>
+    </div>
+    <ol class="passi-numerati">
+      ${home.passiNumerati
+        .map(
+          (p, i) => `<li class="passo-numerato" data-entra>
+        <span class="passo-numerato__numero" aria-hidden="true">${i + 1}</span>
+        <h3>${esc(p.titolo)}</h3>
+        <p>${esc(p.testo)}</p>
+      </li>`
+        )
+        .join('\n      ')}
+    </ol>
+    <div class="azioni" data-entra>
+      <a class="btn" href="${pre}contatti/#messaggio">Prenota un primo colloquio</a>
+      <a class="vai" href="${pre}primo-colloquio/">Cosa aspettarsi dal primo colloquio</a>
+    </div>
+  </div>
+</section>
+
+<section class="h-sezione" aria-labelledby="studio-titolo">
+  <div class="contenitore h-studio" data-gruppo>
+    <div>
+      <h2 id="studio-titolo" data-entra>${esc(home.studioTitolo)}</h2>
+      <p class="misura" data-entra>${esc(home.studioTesto)}</p>
+      <ul class="info-studio" data-entra>
+        <li><span class="info-studio__icona">${ic.luogo}</span><span><strong>${s.via}</strong>presso ${s.presso}, ${s.cap} ${s.citta} (${s.quartiere})</span></li>
+        <li><span class="info-studio__icona">${ic.calendario}</span><span><strong>Su appuntamento</strong>il giorno e l’ora li fissiamo insieme</span></li>
+        <li><span class="info-studio__icona">${ic.video}</span><span><strong>Anche online</strong>in videochiamata, con la stessa riservatezza</span></li>
+        <li><span class="info-studio__icona">${ic.euro}</span><span><strong>Da ${dati.tariffe[0].prezzo}&nbsp;€ a incontro</strong>incontri di 60 minuti · <a href="${pre}primo-colloquio/#costi-titolo">vedi le tariffe</a></span></li>
+      </ul>
+      <div class="azioni" data-entra>
+        <a class="btn btn--contorno" href="${mappaLink}" rel="noopener">${ic.luogo}Apri in Google Maps</a>
+      </div>
+    </div>
+    <div class="collage" data-entra>
+      ${foto(pre, 'studio-sedie', { sizes: '(min-width: 64rem) 22rem, 55vw' })}
+      ${foto(pre, 'studio-stanza', { sizes: '(min-width: 64rem) 16rem, 40vw' })}
+      ${foto(pre, 'studio-diplomi', { alt: 'La libreria e i titoli di studio alla parete dello studio', sizes: '(min-width: 64rem) 16rem, 40vw' })}
+    </div>
+  </div>
+</section>
+
+<section class="h-sezione h-faq-sezione" aria-labelledby="faq-titolo">
+  <div class="contenitore h-faq" data-gruppo>
+    <div class="h-faq__lato">
+      <h2 id="faq-titolo" data-entra>${esc(home.faqTitolo)}</h2>
+      <p data-entra>${esc(faq.lead)}</p>
+      <a class="vai" href="${pre}faq/" data-entra>Tutte le domande</a>
+    </div>
+    <div class="faq">
+      ${home.faqScelte
+        .map((i) => faq.domande[i])
+        .map(
+          (d) => `<details class="faq__voce" data-entra>
+        <summary>${esc(d.domanda)}</summary>
+        <div class="faq__risposta">${paragrafi(d.risposta)}</div>
+      </details>`
+        )
+        .join('\n      ')}
+    </div>
+  </div>
+</section>`,
   })
 );
 

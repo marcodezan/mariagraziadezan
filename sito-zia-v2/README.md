@@ -31,7 +31,7 @@ e apri http://localhost:4400. Con `python -m http.server` la pagina 404 personal
 | Generatore delle pagine HTML | `_strumenti/genera.mjs` |
 | Pagine pronte (non modificarle a mano) | `index.html`, `chi-sono/`, `aree-di-intervento/`, `primo-colloquio/`, `faq/`, `contatti/`, `privacy-policy/`, `cookie-policy/`, `404.html` |
 | Stile (colori, caratteri, spazi in `:root`) | `assets/css/stile.css` |
-| Comportamenti (menu, entrate morbide, foto della home, messaggio guidato) | `assets/js/sito.js` |
+| Comportamenti (menu, entrate morbide, messaggio guidato) | `assets/js/sito.js` |
 | Foto (AVIF, WebP, JPG in più misure) | `assets/img/` |
 | Caratteri Fraunces e Source Sans 3, ospitati nel sito | `assets/font/` |
 | Sistema di design | `DESIGN.md` |
@@ -47,9 +47,12 @@ che riscrive tutte le pagine, insieme a `sitemap.xml` e `robots.txt`.
 
 ## Cosa è cambiato rispetto al sito attuale
 
-1. **Home "a scena fissa".** Su desktop metà schermo resta ferma su una foto vera, che cambia con una
-   dissolvenza lenta quando cambia l'argomento: il ritratto, poi lo studio con i diplomi, poi la stanza
-   con le sedie rosa. Su telefono le stesse foto compaiono dentro le sezioni.
+1. **Home costruita come quella di uno studio professionale.** Barra in alto con "Ricevo su
+   appuntamento" e il telefono; apertura con titolo, una sola azione principale, tre credenziali
+   (Albo, esperienza, studio o online) e il ritratto con un biglietto da visita. Seguono: una frase per
+   chi esita, quattro schede "A chi mi rivolgo", le aree di intervento in schede cliccabili, la
+   presentazione con le credenziali, i tre passi numerati, lo studio con indirizzo, orari e tariffa
+   minima, quattro domande frequenti e la chiusura con i contatti.
 2. **Tipografia più editoriale.** Stessi font (Fraunces e Source Sans 3) e stessa palette, ma solo cinque
    misure, titoli più grandi e leggeri, interlinea più ariosa. Le sezioni si separano con passi di tono
    (carta, sabbia, blu jeans) invece che con filetti.
@@ -98,11 +101,21 @@ Prese in autonomia durante il lavoro, scegliendo l'opzione più ragionevole.
 - **Riferimenti di stile**: Oura (serif leggero e grandi silenzi), Claude (ritmo editoriale, superfici per
   tono), Airbnb (pulsanti a pillola, contatti chiari). Usati solo per scala, spazi e ritmo; nessun font,
   colore o nome loro nel sito.
-- **Direzione di composizione (taste-skill)**: "split stage", seed 626380582. L'idea: la stanza dei
-  colloqui diventa la metà dello schermo che non si muove. Alcuni blocchi della scheda sono stati adattati
-  al tono calmo richiesto: niente bordi a zig-zag o festoni sui fogli, niente sezione contatti alta un
-  intero schermo.
-- **Regole della taste-skill non seguite, di proposito:**
+- **Home rifatta sui siti di altri professionisti (seconda versione).** La prima home ("split stage"
+  della taste-skill, con metà schermo fissa su una foto) non funzionava: ritratto ingrandito e tagliato,
+  titolo ridotto al solo nome, niente da scorrere con lo sguardo. La nuova segue gli schemi ricorrenti di
+  siti di terapeuti ben curati: [Abby Wilson Therapy](https://www.abbywilsontherapy.com/),
+  [Courtney Witt Counseling](https://www.cwittcounseling.com/) e
+  [Therapy with Gayane](https://www.therapywithgayane.com/), scelti dalle raccolte di
+  [Azuro Digital](https://azurodigital.com/therapist-website-examples/) e
+  [SimplePractice](https://www.simplepractice.com/blog/top-therapist-websites/). Gli schemi ripresi
+  sono la barra d'avviso, la foto professionale con blocco di colore, le credenziali sotto il pulsante,
+  la sezione empatica, i servizi in schede su fascia colorata, il "chi sono" con credenziali, i passi
+  numerati e le informazioni pratiche. Non ho ripreso "Featured in", recensioni o testimonianze:
+  per una psicologa non sono appropriate.
+- **Regole della taste-skill non seguite, di proposito** (nella home seguo gli schemi dei siti medici,
+  che la skill vieta: riga con luogo e servizio sopra il titolo, titolo su tre righe, schede con icona,
+  biglietto con ombra, filetto sopra le credenziali). Inoltre:
   - la palette crema e terracotta (vietata dalla skill) resta, perché è l'identità del sito attuale;
   - il tratto a matita resta, sotto l'`h1`, perché è il segno riconoscibile di lei;
   - il minimo di 4 foto per pagina non è rispettato su FAQ e pagine legali, per non riempirle di foto
@@ -112,8 +125,9 @@ Prese in autonomia durante il lavoro, scegliendo l'opzione più ragionevole.
     prezzo del contatto a un tocco.
 - **Menu in linea solo da 1280px**: a 1024px le cinque voci più il pulsante sbordavano. Sotto i 1280px c'è
   il pulsante Menu e la barra contatti in basso.
-- **Il ritratto principale** è la foto su sfondo chiaro (la più nitida, la stessa dell'anteprima social).
-  La foto alla scrivania è in Chi sono, Il primo colloquio e FAQ, come nel sito attuale.
+- **Il ritratto principale** è la foto su sfondo chiaro (la più nitida, la stessa dell'anteprima social),
+  ora in un riquadro 4:5 alla sua risoluzione, non più ingrandita. La foto alla scrivania è in home
+  ("Piacere, sono Maria Grazia"), Chi sono, Il primo colloquio e FAQ.
   **Da controllare**: le foto vengono tutte dal sito attuale, ma la foto alla scrivania (occhiali rossi)
   è molto diversa dalle altre due: conferma che sia lei e che le vada bene vederla usata così.
 - **Area riservata per modificare i testi**: non c'è nella v2, perché dipende da Astro e da GitHub.
