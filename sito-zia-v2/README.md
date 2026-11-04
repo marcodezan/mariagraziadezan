@@ -128,8 +128,7 @@ Prese in autonomia durante il lavoro, scegliendo l'opzione più ragionevole.
 - **Il ritratto principale** è la foto su sfondo chiaro (la più nitida, la stessa dell'anteprima social),
   ora in un riquadro 4:5 alla sua risoluzione, non più ingrandita. La foto alla scrivania è in home
   ("Piacere, sono Maria Grazia"), Chi sono, Il primo colloquio e FAQ.
-  **Da controllare**: le foto vengono tutte dal sito attuale, ma la foto alla scrivania (occhiali rossi)
-  è molto diversa dalle altre due: conferma che sia lei e che le vada bene vederla usata così.
+  Tutte le foto vengono dal sito attuale; quella alla scrivania è confermata come sua (4 novembre 2026).
 - **Area riservata per modificare i testi**: non c'è nella v2, perché dipende da Astro e da GitHub.
   Per ora i testi si cambiano in `contenuti.mjs`.
 - **Privacy e Cookie Policy** riprese dal sito attuale e aggiornate: tolti il modulo, Cloudflare e
