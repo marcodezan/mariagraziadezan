@@ -101,8 +101,8 @@ h1 { font-size: var(--t-1); line-height: 0.98; letter-spacing: -0.03em; color: v
   .scena__quadrato, .scena__foto > div { animation: quadrato 1.5s 0.15s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
   .scena__cerchio, .scena__foto { animation: cerchio 1.5s 0.15s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
 }
-@keyframes quadrato { from { clip-path: inset(-14% -26% 30% 42% round 5%); } }
-@keyframes cerchio { from { clip-path: circle(42% at 14% 74%); } }
+@keyframes quadrato { from { clip-path: inset(0 -40% 16% 56% round 5%); } }
+@keyframes cerchio { from { clip-path: circle(42% at 32% 58%); } }
 
 .garanzie { display: grid; gap: 0.6rem; margin-top: 2.25rem; padding-bottom: 2.75rem; font: 500 1rem/1.4 var(--titoli); color: var(--lilla); }
 
