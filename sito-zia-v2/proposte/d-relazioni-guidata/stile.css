@@ -135,13 +135,13 @@ h1 { font-size: var(--t-1); line-height: 0.98; letter-spacing: -0.03em; color: v
 .garanzie { display: grid; gap: 0.6rem; margin-top: 2.25rem; padding-bottom: 2.75rem; font: 500 1rem/1.4 var(--titoli); color: var(--lilla); }
 
 /* Non serve sapere già cosa dire */
-.empatia { padding-top: var(--sezione); }
+/* Stessa fascia di "Come iniziare", che segue */
+.empatia { background: var(--burro); padding-top: var(--sezione); }
 .empatia__griglia { display: grid; gap: 1.5rem; }
 .empatia p { font-size: var(--t-guida); line-height: 1.58; max-width: 38rem; }
-.empatia .vai { margin-top: 1rem; }
 
 /* A chi mi rivolgo */
-.persone { padding-block: var(--sezione); }
+.persone { background: var(--lilla-velo); padding-block: var(--sezione); }
 .persone__lista { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
 .persone__lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: start; }
 .persone__lista h3 { margin-bottom: 0.4rem; }
@@ -182,7 +182,7 @@ h1 { font-size: var(--t-1); line-height: 0.98; letter-spacing: -0.03em; color: v
 .chi .vai { margin-top: 1.25rem; }
 
 /* Come iniziare: le stesse due forme, sempre più vicine */
-.passi { background: var(--burro); padding-block: var(--sezione); }
+.passi { background: var(--burro); padding-block: calc(var(--sezione) * 0.75) var(--sezione); }
 .passi__testa p { margin-top: 1rem; font-size: var(--t-guida); }
 .passi__lista { display: grid; gap: 3rem; margin-block: 2.75rem 3rem; }
 .passi__lista .figura { width: min(100%, 17rem); margin-bottom: 1.25rem; }
@@ -326,4 +326,10 @@ h1 { font-size: var(--t-1); line-height: 0.98; letter-spacing: -0.03em; color: v
   .guida__cerchio { top: -3.5rem; bottom: auto; }
   .guida__foto { top: -3.5rem; bottom: auto; }
   .guida__testa { padding-top: 14.5rem; }
+}
+
+/* Su telefono le credenziali complete arrivano subito sotto, in "Piacere, sono Maria Grazia" */
+@media (max-width: 45.99rem) {
+  .garanzie { display: none; }
+  .eroe__testo { padding-bottom: 2.75rem; }
 }

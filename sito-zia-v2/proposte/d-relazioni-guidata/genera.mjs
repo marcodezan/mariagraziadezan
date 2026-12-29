@@ -157,12 +157,14 @@ const html = `<!doctype html>
   <ul class="largo garanzie">${home.garanzie.map((g) => `<li>${g.replace('n. ', 'n.&nbsp;')}</li>`).join('')}</ul>
 </section>
 
-<section class="empatia" aria-labelledby="empatia-titolo">
-  <div class="largo empatia__griglia">
-    <h2 id="empatia-titolo">${home.empatiaTitolo}</h2>
-    <div>
-      <p>${home.empatia}</p>
-      <a class="vai" href="${V2}primo-colloquio/">Cosa succede al primo colloquio</a>
+<section class="chi" aria-labelledby="chi-titolo">
+  <div class="largo chi__griglia">
+    <div class="chi__foto">${foto('alla-scrivania-senza-termosifone', [400, 622], '(min-width: 64rem) 26rem, 80vw', 622, 640, 'Maria Grazia De Zan seduta alla scrivania, con gli occhiali rossi e una camicia di jeans', undefined, 'img/')}</div>
+    <div class="chi__testo">
+      <h2 id="chi-titolo">${home.chiTitolo}</h2>
+      ${home.chi.map((p) => `<p>${p}</p>`).join('\n      ')}
+      <ul class="credenziali">${home.credenziali.map((c) => `<li>${c.replace('n. ', 'n.&nbsp;').replace(/ (\d{4})$/, '&nbsp;$1')}</li>`).join('')}</ul>
+      <a class="vai" href="${V2}chi-sono/">Il mio percorso</a>
     </div>
   </div>
 </section>
@@ -205,14 +207,11 @@ const html = `<!doctype html>
   </div>
 </section>
 
-<section class="chi" aria-labelledby="chi-titolo">
-  <div class="largo chi__griglia">
-    <div class="chi__foto">${foto('alla-scrivania-senza-termosifone', [400, 622], '(min-width: 64rem) 26rem, 80vw', 622, 640, 'Maria Grazia De Zan seduta alla scrivania, con gli occhiali rossi e una camicia di jeans', undefined, 'img/')}</div>
-    <div class="chi__testo">
-      <h2 id="chi-titolo">${home.chiTitolo}</h2>
-      ${home.chi.map((p) => `<p>${p}</p>`).join('\n      ')}
-      <ul class="credenziali">${home.credenziali.map((c) => `<li>${c.replace('n. ', 'n.&nbsp;').replace(/ (\d{4})$/, '&nbsp;$1')}</li>`).join('')}</ul>
-      <a class="vai" href="${V2}chi-sono/">Il mio percorso</a>
+<section class="empatia" aria-labelledby="empatia-titolo">
+  <div class="largo empatia__griglia">
+    <h2 id="empatia-titolo">${home.empatiaTitolo}</h2>
+    <div>
+      <p>${home.empatia}</p>
     </div>
   </div>
 </section>

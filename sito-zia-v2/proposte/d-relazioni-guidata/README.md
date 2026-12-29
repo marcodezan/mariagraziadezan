@@ -7,3 +7,4 @@ Solo la home. Stile della proposta B (palette, font, forme) e messaggio guidato 
 - Il messaggio si compone nel browser: il sito non salva e non spedisce niente. Senza JavaScript i pulsanti inviano il messaggio base.
 - `img/`: foto alla scrivania ritoccata, senza termosifone. L'originale resta in `../../assets/img/`.
 - Palette e font: vedi `../b-relazioni/README.md`.
+- Copia in un solo file, da aprire con doppio clic: `python3 anteprima.py percorso/home.html`.
