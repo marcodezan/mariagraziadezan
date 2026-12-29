@@ -1,0 +1,259 @@
+/* Proposta B, "Relazioni"
+   Una regola sola: due forme si avvicinano e, dove si incontrano, nasce qualcosa.
+   Lilla + burro = verde. Nell'apertura, nell'incontro c'è lei. */
+@font-face { font-family: Gabarito; src: url(font/gabarito.woff2) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(font/literata.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
+
+:root {
+  --verde: #103b35;
+  --verde-vivo: #1d5a4f;
+  --lilla: #c9b8f0;
+  --lilla-velo: #f3effc;
+  --burro: #ffe08a;
+  --bianco: #fff;
+
+  --titoli: Gabarito, 'Trebuchet MS', sans-serif;
+  --testo: Literata, Georgia, serif;
+
+  --t-1: clamp(2.6rem, 1.55rem + 4.3vw, 5.25rem);
+  --t-2: clamp(2.1rem, 1.6rem + 2.1vw, 3.5rem);
+  --t-3: clamp(1.4rem, 1.25rem + 0.6vw, 1.75rem);
+  --t-guida: clamp(1.16rem, 1.08rem + 0.4vw, 1.4rem);
+  --t-base: 1.0625rem;
+  --t-nota: 0.95rem;
+
+  --sezione: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --bordo: clamp(1.25rem, 5vw, 4rem);
+  --barra: 0px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--bianco); color: var(--verde); font: 400 var(--t-base)/1.62 var(--testo); padding-bottom: var(--barra); overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-family: var(--titoli); font-weight: 560; text-wrap: balance; }
+h2 { font-size: var(--t-2); line-height: 1.03; letter-spacing: -0.02em; }
+h3 { font-size: var(--t-3); line-height: 1.15; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 4px; }
+address { font-style: normal; }
+mark { background: var(--burro); color: var(--verde); padding: 0 0.25em; }
+
+.largo { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: var(--bordo); }
+.salta { position: absolute; left: 1rem; top: -5rem; z-index: 20; background: var(--burro); color: var(--verde); padding: 0.75rem 1rem; }
+.salta:focus { top: 1rem; }
+
+/* Forme */
+.f-lilla { fill: var(--lilla); }
+.f-burro { fill: var(--burro); }
+.f-bianco { fill: var(--bianco); }
+.f-incontro { fill: var(--verde); }
+
+/* Pulsanti e collegamenti */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3.25rem; padding: 0.6rem 1.4rem; border: 2px solid transparent; border-radius: 0.75rem; font: 560 1.0625rem/1.2 var(--titoli); text-decoration: none; transition: background-color 0.18s, color 0.18s, border-color 0.18s; }
+.btn--burro { background: var(--burro); color: var(--verde); }
+.btn--burro:hover { background: var(--bianco); }
+.btn--verde { background: var(--verde); color: var(--bianco); }
+.btn--verde:hover { background: var(--verde-vivo); }
+.btn--linea { border-color: currentColor; }
+.btn--linea:hover { background: var(--verde); border-color: var(--verde); color: var(--bianco); }
+.eroe .btn--linea:hover { background: var(--bianco); border-color: var(--bianco); color: var(--verde); }
+.btn:focus-visible { border-radius: 0.75rem; }
+.ico { width: 1.35rem; height: 1.35rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+.vai { display: inline-block; padding-block: 0.6rem; font: 560 1.0625rem/1.4 var(--titoli); text-decoration-thickness: 2px; }
+.vai:hover { text-decoration-thickness: 4px; }
+
+/* Testata */
+.testata { background: var(--verde); color: var(--bianco); position: relative; z-index: 10; }
+.testata__riga { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.marchio { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+.segno { width: 2.6rem; flex: none; }
+.marchio__nome { display: block; font: 600 1.2rem/1.15 var(--titoli); }
+.marchio__ruolo { display: block; text-wrap: balance; margin-top: 0.15rem; font: 400 0.875rem/1.25 var(--titoli); }
+.menu-btn { display: none; min-height: 2.9rem; padding: 0 1rem; background: none; color: inherit; border: 2px solid currentColor; border-radius: 0.75rem; font: 560 1rem/1 var(--titoli); cursor: pointer; }
+.menu, .menu ul { display: flex; align-items: center; gap: 1.6rem; }
+.menu li a { display: block; padding-block: 0.6rem; font: 500 1.0625rem/1.2 var(--titoli); text-decoration: none; }
+.menu li a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.menu .btn { min-height: 2.9rem; }
+
+/* Apertura */
+.eroe { background: var(--verde); color: var(--bianco); overflow: clip; }
+.eroe__griglia { display: grid; gap: 1.75rem; padding-top: 1.25rem; }
+h1 { font-size: var(--t-1); line-height: 0.98; letter-spacing: -0.03em; color: var(--burro); }
+.eroe__intro { font-size: var(--t-guida); line-height: 1.5; max-width: 34rem; }
+.eroe .azioni { margin-top: 1.75rem; }
+.eroe__nota { margin-top: 1rem; font-size: var(--t-nota); }
+
+/* Quadrato lilla 84%, cerchio burro 84%: la foto vive solo dove si sovrappongono */
+.scena { position: relative; width: min(100%, 25rem); aspect-ratio: 1; margin-inline: auto; }
+.scena > * { position: absolute; inset: 0; }
+.scena__quadrato { background: var(--lilla); box-shadow: 0 0 0 100vmax var(--lilla); clip-path: inset(0 0 16% 16% round 5%); }
+.scena__cerchio { background: var(--burro); box-shadow: 0 0 0 100vmax var(--burro); clip-path: circle(42% at 42% 58%); }
+.scena__foto { clip-path: circle(42% at 42% 58%); }
+.scena__foto > div { position: absolute; inset: 0; clip-path: inset(0 0 16% 16% round 5%); }
+.scena__foto img { position: absolute; left: 14%; top: 10%; width: 76%; max-width: none; aspect-ratio: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .scena__quadrato, .scena__foto > div { animation: quadrato 1.5s 0.15s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
+  .scena__cerchio, .scena__foto { animation: cerchio 1.5s 0.15s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
+}
+@keyframes quadrato { from { clip-path: inset(-14% -26% 30% 42% round 5%); } }
+@keyframes cerchio { from { clip-path: circle(42% at 14% 74%); } }
+
+.garanzie { display: grid; gap: 0.6rem; margin-top: 2.25rem; padding-bottom: 2.75rem; font: 500 1rem/1.4 var(--titoli); color: var(--lilla); }
+
+/* Non serve sapere già cosa dire */
+.empatia { padding-top: var(--sezione); }
+.empatia__griglia { display: grid; gap: 1.5rem; }
+.empatia p { font-size: var(--t-guida); line-height: 1.58; max-width: 38rem; }
+.empatia .vai { margin-top: 1rem; }
+
+/* A chi mi rivolgo */
+.persone { padding-block: var(--sezione); }
+.persone__lista { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+.persone__lista li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: start; }
+.persone__lista h3 { margin-bottom: 0.4rem; }
+.persone__genitori { display: grid; gap: 1rem; margin-top: 3.25rem; }
+.persone__genitori p:first-child { font: 500 var(--t-3)/1.3 var(--titoli); letter-spacing: -0.01em; max-width: 34rem; text-wrap: balance; }
+.persone__nota { max-width: 30rem; }
+
+/* Di cosa mi occupo */
+.aree { background: var(--lilla); padding-block: var(--sezione); }
+.aree__griglia { display: grid; gap: 2.5rem; }
+.aree__lato p { margin-top: 1.25rem; max-width: 26rem; }
+.aree__lato .vai { margin-top: 0.75rem; }
+.aree__lista li { border-top: 2px solid var(--verde); }
+.aree__lista li:last-child { border-bottom: 2px solid var(--verde); }
+.aree__lista a { display: grid; grid-template-columns: 1fr auto; column-gap: 1.25rem; align-items: center; padding-block: 1.35rem; text-decoration: none; }
+.aree__lista h3 { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); }
+.aree__lista p { grid-column: 1; margin-top: 0.35rem; }
+.aree__lista a:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
+/* Il segno del collegamento: le due forme si toccano, al passaggio si sovrappongono */
+.coppia { grid-column: 2; grid-row: 1 / span 2; display: flex; }
+.coppia::before, .coppia::after { content: ''; width: 1.25rem; height: 1.25rem; transition: transform 0.3s cubic-bezier(0.3, 0, 0.1, 1); }
+.coppia::before { background: var(--burro); border-radius: 50%; }
+.coppia::after { background: var(--verde); border-radius: 3px; }
+.aree__lista a:is(:hover, :focus-visible) .coppia::before { transform: translateX(0.35rem); }
+.aree__lista a:is(:hover, :focus-visible) .coppia::after { transform: translateX(-0.35rem); }
+.aree__aiuto p { margin: 0.5rem 0 1.25rem; max-width: 26rem; }
+
+/* Piacere, sono Maria Grazia */
+.chi { padding-block: var(--sezione); }
+.chi__griglia { display: grid; gap: 2.75rem; }
+.chi__foto { position: relative; width: min(86%, 26rem); padding: 0 0 2rem 2rem; }
+.chi__foto::before { content: ''; position: absolute; left: 0; bottom: 0; width: 62%; aspect-ratio: 1; border-radius: 50%; background: var(--burro); }
+.chi__foto img { position: relative; border-radius: 1.25rem 50% 1.25rem 1.25rem; }
+.chi__testo p { margin-top: 1.25rem; font-size: var(--t-guida); line-height: 1.55; max-width: 38rem; }
+.credenziali { margin-top: 2rem; display: grid; gap: 0.7rem; max-width: 38rem; }
+.credenziali li { padding-left: 1.6rem; position: relative; line-height: 1.5; }
+.credenziali li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.7rem; background: var(--lilla); border-radius: 2px; }
+.chi .vai { margin-top: 1.25rem; }
+
+/* Come iniziare: le stesse due forme, sempre più vicine */
+.passi { background: var(--burro); padding-block: var(--sezione); }
+.passi__testa p { margin-top: 1rem; font-size: var(--t-guida); }
+.passi__lista { display: grid; gap: 3rem; margin-block: 2.75rem 3rem; }
+.passi__lista .figura { width: min(100%, 17rem); margin-bottom: 1.25rem; }
+.passi__lista p { margin-top: 0.5rem; max-width: 24rem; }
+
+/* Studio */
+.studio { padding-block: var(--sezione); }
+.studio__griglia { display: grid; gap: 2.5rem; }
+.studio__foto { display: grid; grid-template-columns: repeat(12, 1fr); }
+.studio__foto picture { grid-row: 1; }
+.studio__foto picture:first-child { grid-column: 1 / 12; }
+.studio__foto picture:first-child img { width: 100%; border-radius: 1.25rem; }
+.studio__foto picture:last-child { grid-column: 8 / -1; margin-top: 62%; position: relative; z-index: 1; }
+.studio__foto picture:last-child img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 26%; border-radius: 50%; border: 0.6rem solid var(--bianco); }
+.studio__testo > p { margin-top: 1.25rem; max-width: 36rem; }
+.studio dl { display: grid; gap: 1.1rem; margin-block: 2rem; }
+.studio dt { font: 560 1.2rem/1.3 var(--titoli); }
+
+/* Domande */
+.faq { background: var(--lilla-velo); padding-block: var(--sezione); }
+.faq__griglia { display: grid; gap: 2rem; }
+.faq__griglia > div:first-child p { margin-block: 1rem 0.5rem; max-width: 24rem; }
+.faq details { border-top: 2px solid var(--verde); }
+.faq details:last-child { border-bottom: 2px solid var(--verde); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; padding-block: 1.15rem; font: 560 1.25rem/1.3 var(--titoli); cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ''; flex: none; width: 1.1rem; height: 1.1rem; background: linear-gradient(currentColor, currentColor) center / 100% 2.5px no-repeat, linear-gradient(currentColor, currentColor) center / 2.5px 100% no-repeat; }
+.faq details[open] summary::after { background-size: 100% 2.5px, 0 0; }
+.faq summary:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.faq details p { padding-bottom: 1.4rem; max-width: 40rem; }
+
+/* Chiusura: l'incontro continua nel piè di pagina */
+.chiusura { background: var(--lilla); overflow: clip; padding-top: var(--sezione); }
+.chiusura__griglia { display: grid; gap: 2.5rem; }
+.chiusura__testo p { margin-block: 1.1rem 1.75rem; font-size: var(--t-guida); max-width: 30rem; }
+.chiusura__email { display: inline-block; margin-top: 1rem; padding-block: 0.6rem; font: 560 clamp(1.25rem, 1rem + 1vw, 1.6rem)/1.3 var(--titoli); }
+.chiusura__figura { width: min(100%, 24rem); margin-inline: auto; align-self: end; }
+
+.piede { background: var(--verde); color: var(--bianco); padding-block: 3.5rem 2.5rem; font-size: var(--t-nota); }
+.piede__griglia { display: grid; gap: 2rem; }
+.piede__nome { font: 600 1.4rem/1.2 var(--titoli); color: var(--burro); margin-bottom: 0.5rem; }
+.piede li a { display: inline-block; padding-block: 0.4rem; }
+.piede a { text-decoration-color: var(--lilla); }
+.piede a:hover { color: var(--burro); }
+.piede__legale { display: grid; align-items: baseline; gap: 0.75rem; margin-top: 2.5rem; }
+.piede__legale a { display: inline-block; padding-block: 0.4rem; margin-right: 1.25rem; }
+
+/* Contatti a un tocco, su telefono e tablet */
+.barra { display: none; }
+
+@media (max-width: 71.99rem) {
+  :root { --barra: calc(4.6rem + env(safe-area-inset-bottom)); }
+  .barra { position: fixed; inset: auto 0 0; z-index: 15; display: grid; grid-template-columns: 1fr 1fr 1fr 1.35fr; align-items: center; gap: 0.25rem; padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom)); background: var(--verde); color: var(--bianco); border-top: 1px solid var(--verde-vivo); }
+  .barra a:not(.btn) { display: grid; justify-items: center; align-content: center; gap: 0.2rem; min-height: 3.25rem; font: 500 0.875rem/1.1 var(--titoli); text-decoration: none; }
+  .barra .btn { padding-inline: 0.5rem; }
+
+  .js .menu-btn { display: block; flex: none; }
+  html:not(.js) .testata__riga { flex-wrap: wrap; }
+  .menu, .menu ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .menu { width: 100%; }
+  .menu li a { padding-block: 0.85rem; font-size: 1.25rem; }
+  .menu .btn { margin-top: 0.75rem; }
+  .js .menu { display: none; position: absolute; inset: 100% 0 auto; padding: 0.5rem var(--bordo) 1.75rem; background: var(--verde); }
+  .js .menu-btn[aria-expanded='true'] + .menu { display: flex; }
+}
+
+@media (min-width: 40rem) {
+  .persone__lista { grid-template-columns: 1fr 1fr; gap: 3.5rem 2.5rem; }
+  .persone__lista li { display: block; }
+  .persone__lista .figura { width: min(100%, 15rem); margin-bottom: 1.25rem; }
+  .persone__lista p { max-width: 24rem; }
+  .passi__lista { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .studio dl { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+  .piede__griglia { grid-template-columns: 1fr 1fr; }
+  .garanzie { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem; }
+}
+
+/* Tablet: titolo e foto affiancati */
+@media (min-width: 46rem) {
+  .eroe__griglia { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: clamp(2rem, 4vw, 5rem); padding-top: 2.5rem; }
+  .eroe__griglia h1 { grid-column: 1; align-self: end; }
+  .scena { grid-column: 2; grid-row: 1 / span 2; width: 100%; max-width: 38rem; align-self: center; }
+  .chi__griglia { grid-template-columns: 2fr 3fr; column-gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .chi__foto { width: 100%; }
+  .chiusura__griglia { grid-template-columns: 1fr 1fr; }
+  .chiusura__testo { padding-bottom: var(--sezione); }
+  .chiusura__figura { width: 100%; }
+}
+
+@media (min-width: 64rem) {
+  .empatia__griglia { grid-template-columns: 5fr 6fr; column-gap: clamp(2rem, 6vw, 6rem); }
+  .persone__lista { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 3.5rem; }
+  .persone__genitori { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; margin-top: 4.5rem; }
+  .aree__griglia { grid-template-columns: 4fr 7fr; column-gap: clamp(2rem, 6vw, 6rem); grid-template-rows: auto 1fr; row-gap: 3rem; }
+  .aree__lista { grid-column: 2; grid-row: 1 / span 2; }
+  .aree__aiuto { align-self: end; }
+  .passi__lista { gap: 3.5rem; margin-block: 3.5rem 3.5rem; }
+  .studio__griglia { grid-template-columns: 7fr 6fr; column-gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .faq__griglia { grid-template-columns: 4fr 7fr; column-gap: clamp(2rem, 6vw, 6rem); }
+  .piede__griglia { grid-template-columns: 1.6fr 1.2fr 1fr 1.2fr; }
+  .piede__legale { grid-template-columns: 1fr auto; }
+}
